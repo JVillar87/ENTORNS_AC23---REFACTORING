@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23 - REFACTORING\\AC23.csproj": {}
+    "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23---REFACTORING\\AC23.csproj": {}
   },
   "projects": {
-    "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23 - REFACTORING\\AC23.csproj": {
+    "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23---REFACTORING\\AC23.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23 - REFACTORING\\AC23.csproj",
+        "projectUniqueName": "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23---REFACTORING\\AC23.csproj",
         "projectName": "AC23",
-        "projectPath": "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23 - REFACTORING\\AC23.csproj",
+        "projectPath": "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23---REFACTORING\\AC23.csproj",
         "packagesPath": "C:\\Users\\MSI-GF75thin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23 - REFACTORING\\obj\\",
+        "outputPath": "C:\\Users\\MSI-GF75thin\\Desktop\\PRATICAS GITHUB(Sistemas 0483-Program 0485-Entorns 0487)\\ENTORNS_AC23---REFACTORING\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\MSI-GF75thin\\AppData\\Roaming\\NuGet\\NuGet.Config"

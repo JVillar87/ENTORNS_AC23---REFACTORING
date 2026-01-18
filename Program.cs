@@ -1,39 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-
-class Database
-{
-    public void SaveOrder(Order order)
-    {
-        Console.WriteLine("Order saved to database");
-    }
-}
-
-class EmailService
-{
-    public void Send(string email, string message)
-    {
-        Console.WriteLine($"Email sent to {email}: {message}");
-    }
-}
-
-class Order
-{
-    public Customer Customer { get; set; }
-    public List<OrderItem> Items { get; set; }
-}
-
-class Customer
-{
-    public string Email { get; set; } = string.Empty;
-    public bool IsVIP { get; set; }
-}
-
-class OrderItem
-{
-    public decimal Price { get; set; }
-    public int Quantity { get; set; }
-}
+using System.ComponentModel.DataAnnotations.Schema;
 
 /*EJERCICIO 1: RENOMBRAR VARIABLES
 Tareas:
@@ -80,17 +46,17 @@ public class UserManager
     {
         if (age <= 18)
         {
-            Console.WriteLine("El usuario menor de edad");
+            Console.WriteLine("El usuario es menor de edad");
             return;
         }
 
-        if (string.IsNullOrEmpty(name))
+        if (string.IsNullOrWhiteSpace(name))
         {
             Console.WriteLine("Nombre vacío");
             return;
         }
 
-        if (string.IsNullOrEmpty(email))
+        if (string.IsNullOrWhiteSpace(email))
         {
             Console.WriteLine("Email vacío");
             return;
@@ -100,6 +66,20 @@ public class UserManager
     }
 }
 
+internal class NewBaseType
+{
+    public Customer Customer { get; private set; }
+
+    private void SaveOrder(Order order)
+    {
+        database.SaveOrder(order);
+    }
+}
+
+public class NewBaseType
+{
+}
+
 /*EJERCICIO 3: REFACTORIZAR MÉTODOS CON MÚLTIPLES RESPONSABILIDADES
 Tareas:
     Crea un método para validar el pedido
@@ -107,51 +87,20 @@ Tareas:
     Crea un método para aplicar descuentos
     Refactoriza el método principal para que simplemente orqueste estos métodos*/
 
-class OrderProcessor
+public class OrderProcessor (Order order) : NewBaseType
 {
-    private Database database = new Database();
-    private EmailService emailService = new EmailService();
-
-    public void CreateAndProcessOrder()
+    public void ProcessOrder()
     {
-        var newOrder = new Order
-        {
-            Customer = new Customer
-            {
-                Email = "cliente@email.com",
-                IsVIP = true
-            },
-            Items = new List<OrderItem>
-            {
-                new OrderItem { Price = 100, Quantity = 2 }
-            }
-        };
-
-        ProcessOrder(newOrder);
-    }
-
-    public void ProcessOrder(Order order)
-    {
-        if (!IsValidOrder(order))
-            return;
-
+        if (!IsOrderValid(order)) return;
         decimal total = CalculateTotal(order);
-        total = ApplyDiscount(order, total);
+        total = ApplyVipDiscount(order.Customer, total);
 
         SaveOrder(order);
-        SendConfirmationEmail(order, total);
+        SendOrderConfirmation(order.Customer, total);
     }
-
-    private bool IsValidOrder(Order order)
+    private bool IsOrderValid(Order order)
     {
-        if (order == null)
-            return false;
-        if (order.Customer == null)
-            return false;
-        if (order.Items == null || order.Items.Count == 0)
-            return false;
-
-        return true;
+        return order.Items.Any() && order.Customer != null;
     }
 
     private decimal CalculateTotal(Order order)
@@ -164,27 +113,17 @@ class OrderProcessor
         return total;
     }
 
-
-    private decimal ApplyDiscount(Order order, decimal total)
+    private decimal ApplyVipDiscount(Customer customer, decimal total)
     {
-        if (order.Customer.IsVIP)
         {
-            total *= 0.9m;
+            total *= 0.9m; // Aplicar descuento 10%
         }
-        return total;
     }
 
-
-    private void SaveOrder(Order order)
+    private void SendOrderConfirmation(Customer customer, decimal total)
     {
-        database.SaveOrder(order);
-    }
-
-
-    private void SendConfirmationEmail(Order order, decimal total)
-    {
-        string message = $"Tu pedido es: {total}";
-        emailService.Send(order.Customer.Email, message);
+        string message = $"Su pedido total es {total:}.";
+        emailService.Send(customer.Email, message);
     }
 }
 
@@ -199,8 +138,8 @@ public class CalculateTotal
     public int CalculateSum(int firstValue, int secondValue)
     {
         int sum = firstValue + secondValue;
-        int multiplicar = sum * 2;
-        int finalResult = multiplicar - 5;
+        int doubled = sum * 2;
+        int finalResult = doubled - 5;
         return finalResult;
     }
 }
@@ -224,29 +163,20 @@ public class User
 
     public User(int userId, int age, string name, string email)
     {
-        if (age < 0)
-            Console.WriteLine("La edad no puede ser negativa");
-
-        if (string.IsNullOrEmpty(name))
-            Console.WriteLine("Se requiere un nombre válido");
-
         UserId = userId;
         Age = age;
         Name = name;
         Email = email;
     }
 
-    public bool IsAdult() => Age >= 18;
-
-    static void Main()
+    public bool IsAdult()
     {
-        var user = new User(1, 25, "Ana", "ana@email.com");
+        return Age >= 18;
+    }
 
-        if (user.IsAdult())
-        {
-            var emailService = new EmailService();
-            emailService.Send(user.Email, "Welcome!");
-        }
+    public bool HasValidEmail()
+    {
+        return !string.IsNullOrWhiteSpace(Email);
     }
 }
 
@@ -264,13 +194,13 @@ class UserInfoCollector
     public string FullName()
     {
         Console.WriteLine("Enter your name: ");
-        return Console.ReadLine();
+        return Console.ReadLine() ?? string.Empty;
     }
 
     public string Address()
     {
         Console.WriteLine("Enter your address: ");
-        return Console.ReadLine();
+        return Console.ReadLine() ?? string.Empty;
     }
 
     public int UserAge()
@@ -309,14 +239,3 @@ partial class Program
         Console.ReadLine();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
